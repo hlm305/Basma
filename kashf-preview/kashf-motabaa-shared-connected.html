@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كشف متابعة رفع التقارير</title>
+<style>
+:root{--navy:#173653;--blue:#7894b2;--mist:#eaf0f6;--gold:#c9a96a;--ink:#243447;--line:#d8e0e8;--paper:#fff}
+*{box-sizing:border-box} body{margin:0;background:#f4f6f9;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:100%;margin:auto;padding:14px}
+header{background:linear-gradient(115deg,#173653,#294d70);color:white;border-radius:14px;padding:18px 20px;text-align:center;border-bottom:4px solid var(--gold)}
+h1{font-size:24px;margin:0 0 8px} .sub{font-size:13px;line-height:1.8;color:#e8edf3}
+.meta{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:white;padding:12px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+input,button{font:inherit} #search{flex:1;min-width:170px;border:1px solid var(--line);border-radius:8px;padding:10px}
+button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.primary{background:var(--navy);color:white}.secondary{background:var(--mist);color:var(--navy);border:1px solid #d3deea}
+#status{font-size:12px;color:#52677d}
+.tablebox{background:white;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:72vh}
+table{border-collapse:separate;border-spacing:0;min-width:1900px;width:100%;font-size:12px}
+th,td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 5px;text-align:center;white-space:normal}
+thead th{position:sticky;top:0;z-index:3;background:#e9eff5;color:var(--navy);font-weight:700}
+thead tr:first-child th{background:var(--navy);color:white}
+thead th.namehead{right:0;z-index:5;background:#e9eff5;color:var(--navy);min-width:170px}
+td.name{position:sticky;right:0;z-index:2;background:#f7f9fb;text-align:right;min-width:170px;font-weight:700;color:var(--navy)}
+thead .group-learn{background:#294d70} thead .group-out{background:#617f9d}
+.num{display:block;font-size:11px;color:inherit;margin-bottom:4px}
+.short{display:block;max-width:88px;line-height:1.45;font-weight:500}
+td input[type=checkbox]{width:19px;height:19px;accent-color:#1f527d;cursor:pointer}
+tr.active td.name{background:#e5edf5;outline:2px solid var(--gold);outline-offset:-2px}
+tr.filtered{display:none}
+.note{font-size:12px;color:#65778a;margin:10px 2px;line-height:1.7}
+.overlay{display:none;position:fixed;inset:0;background:#10263c66;z-index:10;align-items:center;justify-content:center;padding:18px}
+.dialog{background:white;border-radius:14px;padding:20px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px #0003}
+.dialog h2{margin:0 0 10px;color:var(--navy);font-size:19px}.dialog p{font-size:14px;line-height:1.7}
+@media(max-width:650px){.wrap{padding:8px}h1{font-size:20px}.meta{gap:8px}.toolbar{padding:8px}.tablebox{max-height:70vh}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>كشف متابعة رفع التقارير</h1>
+<div class="sub">الطفولة المبكرة بالابتدائية التاسعة والسبعون بعد المائة</div>
+<div class="meta"><span>الوكيلة التعليمية: فاطمة الغامدي</span><span>مديرة المدرسة: عزيزة الحربي</span></div>
+</header>
+<div class="toolbar">
+<input id="search" placeholder="ابحثي باسم المعلمة أو رقم المؤشر أو جزء من اسمه">
+<button class="secondary" id="add">إضافة معلمة</button>
+<button class="secondary" id="edit">تعديل الاسم المحدد</button>
+<button class="primary" id="save">حفظ وإغلاق</button>
+<span id="status">اختاري اسم المعلمة للبدء</span>
+</div>
+<div class="tablebox">
+<table id="grid">
+<thead>
+<tr>
+<th class="namehead" rowspan="2">أسماء المعلمات</th>
+<th class="group-learn" colspan="14">مؤشرات التعليم والتعلم (14)</th>
+<th class="group-out" colspan="10">مؤشرات نواتج التعلم (10)</th>
+</tr><tr id="heads"></tr>
+</thead><tbody id="body"></tbody>
+</table>
+</div>
+<p class="note">للتجربة: اختاري اسم المعلمة من العمود الأول، ثم حددي مربعات الصح. اضغطي «حفظ وإغلاق» لإرسال التعديلات إلى الكشف المشترك. تُرسل التعديلات إلى مخزن Google Sheets المشترك عند الحفظ. لا تعتمدي الكشف قبل اختبار الحفظ من جهازين.</p>
+</div>
+<div class="overlay" id="modal"><div class="dialog">
+<h2 id="dlgtitle">إضافة معلمة</h2><p id="dlgtext">اكتبي الاسم كما تريدين ظهوره في الكشف.</p>
+<input id="nameinput" style="width:100%;padding:11px;border:1px solid #ccd6e0;border-radius:8px;margin:8px 0 14px">
+<div style="display:flex;gap:8px;justify-content:center"><button class="primary" id="confirm">حفظ</button><button class="secondary" id="cancel">إلغاء</button></div>
+</div></div>
+<script>
+const names = [
+"ايمان الغامدي","احلام السلمي","امنه الشريف","اسماء الزهراني","الهام المعشي","ثريا برناوي",
+"جواهر الاسعدي","حسناء الزهراني","حنان الغامدي","حورية الشهري","رحمه الزهراني","رشا الغامدي",
+"زهراء السميري","زينب الغامدي","سلمى السلمي","عنود الشمراني","غزيل الشريف","فاطمة الزهراني",
+"فاطمة المطيري","فوزيه","لطيفة السلمي","ليلى المطيري","ماجدة سليمان","ماجدة علي",
+"منال الشنبري","مها السلمي","موضي الحربي","نبية الشيخي","هند الغامدي","هند البلوي",
+"هيفاء القرني","هيفاء مطاري","ود الامير"
+];
+const learn=[
+["2-1-1-1","فرصًا متكافئة"],["2-1-1-2","تنفيذ المناهج"],["2-1-1-3","استراتيجيات التعليم"],["2-1-1-4","التقنية الرقمية"],
+["2-1-1-5","أنشطة تعلم تطبيقية"],["2-1-1-6","المهارات القرائية والعددية"],["2-1-1-7","التفكير والاستقصاء"],
+["2-1-1-8","المهارات العاطفية والاجتماعية"],["2-1-1-9","المهارات الحركية"],["2-1-1-10","دافعية الأطفال للتعلم"],
+["2-2-1-1","أدوات تقويم متنوعة"],["2-2-1-2","تقويم نواتج التعلم"],["2-2-1-3","تحليل نتائج التقويم"],["2-2-1-4","التغذية الراجعة"]
+];
+const outcomes=[
+["3-1-1-1","نتائج مرتفعة في القراءة"],["3-1-1-2","نتائج مرتفعة في الرياضيات"],["3-1-1-3","تقدم في القراءة"],["3-1-1-4","تقدم في الرياضيات"],
+["3-2-1-1","الاعتزاز بالقيم والهوية"],["3-2-1-2","اتجاهات إيجابية"],["3-2-1-3","الممارسات الصحية"],
+["3-2-1-4","قواعد السلوك والانضباط"],["3-2-1-5","الاستقلالية والتعلم الذاتي"],["3-2-1-6","الاعتزاز بالثقافة"]
+];
+const key="kashfMotabaaDemo_v1";
+const API_URL="https://script.google.com/macros/s/AKfycbwSqpxGwzIuK-MUIkDmSXeOKRn8IA4CZXxhtYY4YUI7Qv7BfqhW8PzGzDrmJ1tvc9sr/exec";
+let data=JSON.parse(localStorage.getItem(key)||"null")||names.map(name=>({name,checks:Array(24).fill(false)}));
+let selected=-1, modalMode="add";
+const $=id=>document.getElementById(id);
+function saveLocal(){localStorage.setItem(key,JSON.stringify(data))}
+function save(){
+ saveLocal();
+ const payload=JSON.stringify(data);
+ const body=new URLSearchParams(); body.set("payload",payload);
+ fetch(API_URL,{method:"POST",mode:"no-cors",body}).catch(()=>{});
+ $("status").textContent="جارٍ إرسال التعديلات إلى الكشف المشترك…";
+}
+function loadShared(){
+ return new Promise(resolve=>{
+  const cb="kashfSharedCallback";
+  const timer=setTimeout(()=>{delete window[cb];resolve(false)},10000);
+  window[cb]=(result)=>{
+   clearTimeout(timer);delete window[cb];
+   if(result&&result.success&&result.data){
+    try{const remote=typeof result.data==="string"?JSON.parse(result.data):result.data;
+     if(Array.isArray(remote)&&remote.length){data=remote;saveLocal();}
+    }catch(e){}
+   }
+   resolve(true);
+  };
+  const script=document.createElement("script");
+  script.src=API_URL+"?action=read&callback="+cb;
+  script.onerror=()=>{clearTimeout(timer);delete window[cb];resolve(false)};
+  document.head.appendChild(script);
+ });
+}
+function renderHeads(){
+ $("heads").innerHTML=[...learn,...outcomes].map(([num,label])=>`<th><span class="num">${num}</span><span class="short">${label}</span></th>`).join("");
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ $("body").innerHTML=data.map((r,i)=>{
+ const searchable=(r.name+" "+[...learn,...outcomes].map(x=>x.join(" ")).join(" ")).toLowerCase();
+ return `<tr data-i="${i}" class="${i===selected?'active':''} ${q&&!searchable.includes(q)?'filtered':''}">
+ <td class="name" data-select="${i}" title="اختيار ${r.name}">${r.name}</td>
+ ${r.checks.map((v,j)=>`<td><input type="checkbox" data-row="${i}" data-col="${j}" ${v?'checked':''} ${i!==selected?'disabled':''} aria-label="${r.name} ${[...learn,...outcomes][j][0]}"></td>`).join("")}
+ </tr>`;
+ }).join("");
+ $("status").textContent=selected<0?"اختاري اسم المعلمة للبدء":`تعديل: ${data[selected].name}`;
+}
+function choose(i){selected=i;render()}
+$("body").addEventListener("click",e=>{const c=e.target.closest("[data-select]");if(c)choose(+c.dataset.select)});
+$("body").addEventListener("change",e=>{if(e.target.matches("input[type=checkbox]")){data[+e.target.dataset.row].checks[+e.target.dataset.col]=e.target.checked;save()}});
+$("search").addEventListener("input",render);
+function openModal(mode){modalMode=mode;$("dlgtitle").textContent=mode==="add"?"إضافة معلمة":"تعديل اسم المعلمة";$("nameinput").value=mode==="edit"&&selected>=0?data[selected].name:"";$("modal").style.display="flex";$("nameinput").focus()}
+$("add").onclick=()=>openModal("add");
+$("edit").onclick=()=>{if(selected<0){alert("اختاري اسم المعلمة أولًا");return}openModal("edit")};
+$("cancel").onclick=()=>$("modal").style.display="none";
+$("confirm").onclick=()=>{
+ const n=$("nameinput").value.trim();if(!n)return;
+ if(modalMode==="add"){data.push({name:n,checks:Array(24).fill(false)});selected=data.length-1}
+ else data[selected].name=n;
+ save();$("modal").style.display="none";render();
+};
+$("save").onclick=()=>{save();selected=-1;render();alert("تم إرسال طلب الحفظ إلى الكشف المشترك. أعيدي فتح الرابط بعد قليل للتحقق من ظهور التعديلات.");};
+renderHeads();
+loadShared().then(()=>{render();$("status").textContent="تم تحميل بيانات الكشف. اختاري اسم المعلمة للبدء";});
+</script>
+</body></html>
