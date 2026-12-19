@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كشف متابعة رفع التقارير</title>
+<style>
+:root{--green:#175b48;--mint:#eaf3ef;--gold:#c6a45a;--ink:#20312b;--line:#dce6e1}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:1250px;margin:auto;padding:18px}
+.head{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:0 5px 22px #173e2c0b}
+h1{margin:0;color:var(--green);font-size:25px}
+.school{font-size:15px;margin:10px 0;color:#52675e}
+.people{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.tools input{flex:1;min-width:220px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.tablebox{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px}
+table{border-collapse:separate;border-spacing:0;min-width:1600px;width:100%;font-size:12px}
+th,td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 8px;text-align:center;min-width:65px}
+th{background:var(--mint);color:var(--green);font-weight:700;position:sticky;top:0}
+th:first-child,td:first-child{position:sticky;right:0;z-index:2;background:#fff;min-width:185px;text-align:right}
+th:first-child{background:#dcebe4;z-index:3}
+.group th{background:#e4eee9;font-size:13px}.group th:first-child{background:#dcebe4}
+.name-input{width:160px;border:0;border-bottom:1px solid #b9c9c1;padding:7px;background:transparent;font:inherit;color:var(--ink)}
+.tick{width:19px;height:19px;accent-color:var(--green);cursor:pointer}
+.info{font-size:12px;color:#65766e;margin:12px 2px}
+@media(max-width:600px){.wrap{padding:10px}.head{padding:17px 10px}h1{font-size:21px}.people{gap:8px;flex-direction:column}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head">
+<h1>كشف متابعة رفع التقارير</h1>
+<div class="school">الطفولة المبكرة بالابتدائية التاسعة والسبعون بعد المائة</div>
+<div class="people">
+<span>الوكيلة التعليمية: فاطمة الغامدي</span>
+<span>مديرة المدرسة: عزيزة الحربي</span>
+</div>
+</header>
+<div class="tools">
+<input id="search" type="search" placeholder="ابحثي باسم المعلمة أو رقم المؤشر..." aria-label="بحث">
+</div>
+<p class="info">اكتبي اسم المعلمة في الصف، ثم ضعي علامة صح أمام المؤشر الذي رُفع تقريره. يمكن إضافة صفوف جديدة من زر «إضافة معلمة».</p>
+<div class="tools"><button id="add" type="button">＋ إضافة معلمة</button></div>
+<section class="tablebox">
+<table id="sheet">
+<thead>
+<tr class="group">
+<th rowspan="2">اسم المعلمة</th>
+<th colspan="14">مؤشرات التعليم والتعلّم</th>
+<th colspan="10">نواتج التعلّم</th>
+</tr>
+<tr id="heads"></tr>
+</thead>
+<tbody id="body"></tbody>
+</table>
+</section>
+<p class="info">ملاحظة: هذه نسخة HTML أولية. تحفظ العلامات داخل المتصفح نفسه فقط؛ لا تظهر تلقائيًا لبقية المعلمات أو على جهاز آخر. يلزم ربطها بقاعدة بيانات مشتركة لتفعيل الحفظ الجماعي ولوحة التحكم الآمنة.</p>
+</main>
+<script>
+const heads=document.getElementById('heads'),body=document.getElementById('body'),search=document.getElementById('search');
+for(let i=1;i<=24;i++){const th=document.createElement('th');th.textContent='مؤشر '+i;heads.append(th)}
+function addRow(name=''){
+ const tr=document.createElement('tr');
+ const td=document.createElement('td');
+ const input=document.createElement('input');input.className='name-input';input.placeholder='اسم المعلمة';input.value=name;input.setAttribute('aria-label','اسم المعلمة');
+ td.append(input);tr.append(td);
+ for(let i=1;i<=24;i++){const cell=document.createElement('td');const cb=document.createElement('input');cb.type='checkbox';cb.className='tick';cb.setAttribute('aria-label','المؤشر '+i);cell.append(cb);tr.append(cell)}
+ body.append(tr);return tr;
+}
+for(let i=0;i<15;i++)addRow();
+document.getElementById('add').addEventListener('click',()=>{addRow();body.lastElementChild.scrollIntoView({block:'nearest'})});
+search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();[...body.rows].forEach(row=>{const name=row.querySelector('input.name-input').value.toLowerCase();const matches=name.includes(q)||[...row.cells].some((c,i)=>i>0&&('مؤشر '+i).includes(q));row.hidden=!matches})});
+</script>
+</body>
+</html>
