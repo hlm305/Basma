@@ -82,7 +82,7 @@ tr.filtered{display:none}
 </thead><tbody id="body"></tbody>
 </table>
 </div>
-<p class="note">للتجربة: اختاري اسم المعلمة من العمود الأول، ثم حددي مربعات الصح. اضغطي «حفظ وإغلاق» لإرسال التعديلات إلى الكشف المشترك. تُرسل التعديلات إلى مخزن Google Sheets المشترك عند الحفظ. لا تعتمدي الكشف قبل اختبار الحفظ من جهازين.</p>
+<p class="note">للتجربة: اختاري اسم المعلمة من العمود الأول، ثم حددي مربعات الصح. اضغطي «حفظ وإغلاق» لإرسال التعديلات إلى الكشف المشترك. يتم التحقق من وصول التعديلات إلى Google Sheets بعد الحفظ. لا تعتمدي الكشف إلا بعد ظهور رسالة تأكيد الحفظ المشترك.</p>
 </div>
 <div class="overlay" id="modal"><div class="dialog">
 <h2 id="dlgtitle">إضافة معلمة</h2><p id="dlgtext">اكتبي الاسم كما تريدين ظهوره في الكشف.</p>
@@ -110,17 +110,28 @@ const outcomes=[
 ["3-2-1-4","قواعد السلوك والانضباط"],["3-2-1-5","الاستقلالية والتعلم الذاتي"],["3-2-1-6","الاعتزاز بالثقافة"]
 ];
 const key="kashfMotabaaDemo_v1";
-const API_URL="https://script.google.com/macros/s/AKfycbwSqpxGwzIuK-MUIkDmSXeOKRn8IA4CZXxhtYY4YUI7Qv7BfqhW8PzGzDrmJ1tvc9sr/exec";
+const API_URL="https://script.google.com/macros/s/AKfycbzdAutLBMZCV9K5IKY3WIUcaKfAsB30X9RpLE5gsJ0P-b6rrBxWFhDqYMdu1Z3OqwyR/exec";
 let data=JSON.parse(localStorage.getItem(key)||"null")||names.map(name=>({name,checks:Array(24).fill(false)}));
 let selected=-1, modalMode="add";
 const $=id=>document.getElementById(id);
 function saveLocal(){localStorage.setItem(key,JSON.stringify(data))}
-function save(){
+async function save(){
  saveLocal();
  const payload=JSON.stringify(data);
  const body=new URLSearchParams(); body.set("payload",payload);
- fetch(API_URL,{method:"POST",mode:"no-cors",body}).catch(()=>{});
- $("status").textContent="جارٍ إرسال التعديلات إلى الكشف المشترك…";
+ $("status").textContent="جارٍ حفظ التعديلات في الكشف المشترك…";
+ try{
+  await fetch(API_URL,{method:"POST",mode:"no-cors",body});
+  await new Promise(r=>setTimeout(r,1200));
+  const ok=await loadShared();
+  if(ok && JSON.stringify(data)===payload){
+   $("status").textContent="تم التحقق من حفظ التعديلات في الكشف المشترك ✓";
+  }else{
+   $("status").textContent="تعذّر التحقق من الحفظ المشترك. لا تغلقي الصفحة، وأعيدي المحاولة.";
+  }
+ }catch(e){
+  $("status").textContent="تعذّر الاتصال بالحفظ المشترك. بقيت نسخة محلية على هذا الجهاز فقط.";
+ }
 }
 function loadShared(){
  return new Promise(resolve=>{
@@ -172,6 +183,6 @@ $("confirm").onclick=()=>{
 $("save").onclick=()=>{save();selected=-1;render();alert("تم إرسال طلب الحفظ إلى الكشف المشترك. أعيدي فتح الرابط بعد قليل للتحقق من ظهور التعديلات.");};
 $("print").onclick=()=>{selected=-1;render();window.print();};
 renderHeads();
-loadShared().then(()=>{render();$("status").textContent="تم تحميل بيانات الكشف. اختاري اسم المعلمة للبدء";});
+loadShared().then(ok=>{render();$("status").textContent=ok?"تم الاتصال بالكشف المشترك. اختاري اسم المعلمة للبدء":"تعذّر الاتصال بالكشف المشترك؛ التعديلات المحلية فقط حتى إصلاح الاتصال.";});
 </script>
 </body></html>
