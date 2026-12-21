@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معرض رائدة النشاط</title>
+<meta name="claude:search" content="افتتاحية سينمائية لمعرض افتراضي تتلاشى إلى قاعة عرض، ثم جولة تلقائية هادئة تنتقل بين البنرات بالتسلسل. الضغط على أي بنر يفتح ملفه. تصميم بنفسجي وذهبي مضيء يشبه قاعة معرض فاخرة.">
+<style>
+:root{--gold:#f0c879}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#120820;color:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent;font:16px system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 45%,#3b1f63,#120820 72%);touch-action:pan-y}
+#world{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0;will-change:transform}
+#world img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.hs{position:absolute;display:block;border-radius:16px;transition:box-shadow 1.2s ease}
+.hs b{position:absolute;left:50%;top:64%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;animation:tap 1.8s ease-in-out infinite}
+.hs b svg{width:100%;height:100%;fill:rgba(42,20,64,.35);stroke:#ffe3a3;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(240,200,121,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+@keyframes tap{0%,100%{transform:translate(-50%,-50%) scale(1)}45%{transform:translate(-50%,-44%) scale(.88)}60%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(240,200,121,.7),0 4px 14px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 14px rgba(240,200,121,0),0 4px 14px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgba(240,200,121,0),0 4px 14px rgba(0,0,0,.45)}}
+
+.hs.on{box-shadow:0 0 36px rgba(240,200,121,.55),inset 0 0 26px rgba(240,200,121,.22)}
+.fill{position:absolute;inset:-8%;background:center/cover no-repeat;filter:blur(26px) brightness(.62) saturate(1.15);transform:scale(1.08);pointer-events:none}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(10,4,20,.6))}
+#bar{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8862f,var(--gold));transition:width 1.2s ease}
+#ctl{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:18px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(240,200,121,.6);background:rgba(30,12,52,.55);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;opacity:.85}
+#ctl svg{width:20px;height:20px;fill:var(--gold)}
+#ctl:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<div id="stage"><div class="fill" style="background-image:url(hall.jpg)"></div><div id="world"><img src="hall.jpg" alt="قاعة معرض رائدة النشاط"></div></div>
+<div id="vig"></div>
+<div id="bar"><i></i></div>
+<button id="ctl" aria-label="إيقاف مؤقت"></button>
+
+<style>
+#nf{position:fixed;inset:0;z-index:4;background:#120820;opacity:0;visibility:hidden;transition:opacity 2.8s ease,visibility 0s 2.8s;overflow:hidden}
+#nf.show{opacity:1;visibility:visible;transition:opacity 2.8s ease}
+#w2{position:absolute;left:0;top:0;width:1672px;height:941px;transform-origin:0 0}
+#w2 img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#w2 a{position:absolute;display:block;border-radius:9px;overflow:hidden;transition:box-shadow 1.2s ease}
+#w2 a.nl b{position:absolute;left:4%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);animation:tap 1.8s ease-in-out infinite}
+#w2 a.nl b svg{width:100%;height:100%;fill:rgba(42,20,64,.35);stroke:#ffe3a3;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(240,200,121,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+#w2 a img{width:100%;height:100%;object-fit:cover;object-position:top}
+#w2 a.on{box-shadow:0 0 34px rgba(240,200,121,.7)}
+</style>
+<div id="nf"><div class="fill" style="background-image:url(wall.jpg)"></div><div id="w2"><img src="wall.jpg" alt=""><a class="nl" href="https://drive.google.com/drive/folders/104ZrLv4QnbTZNOI_C7NV5_PkIfx9nZDZ" target="_blank" rel="noopener" aria-label="ملف نافس" style="left:525px;top:218px;width:632px;height:100px;border-radius:40px;overflow:visible"><b><svg viewBox="0 0 24 24"><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M10 9.5a2 2 0 0 1 4 0V10"/><path d="M14 10a2 2 0 0 1 4 0v1"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.83L7 15"/></svg></b></a></div></div>
+
+
+<style>
+#ent{position:fixed;inset:0;z-index:5;background:#1a0b2e;overflow:hidden;cursor:pointer}
+#ent .img{position:absolute;inset:0;background:url(entry.jpg) center/cover no-repeat;animation:kb 9s ease-out forwards;will-change:transform,filter,opacity}
+#ent .img{background-size:contain}
+@keyframes kb{from{transform:scale(1.1);filter:brightness(.25)}25%{filter:brightness(1)}to{transform:scale(1)}}
+#ent .sheen{position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,230,170,.22) 50%,transparent 60%);transform:translateX(-70%);animation:sheen 3.2s 1.6s ease-in-out forwards;pointer-events:none}
+@keyframes sheen{to{transform:translateX(70%)}}
+#ent .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,225,160,.95),rgba(240,200,121,.35) 35%,transparent 70%);opacity:0;pointer-events:none}
+#ent.out .fill{opacity:0;transition:opacity 1.6s 1s ease}
+#ent.out .img{animation:none;transform:scale(1.9);filter:blur(10px) brightness(1.6);opacity:0;transition:transform 2.6s cubic-bezier(.6,0,.3,1),filter 2.6s ease,opacity 1.6s 1s ease}
+#ent.out{background:transparent;transition:background 1.4s .6s ease}
+#ent.out .glow{animation:flash 2.6s ease forwards}
+@keyframes flash{35%{opacity:.85}100%{opacity:0}}
+#ent.gone{display:none}
+</style>
+<div id="ent" role="button" aria-label="الدخول إلى المعرض"><div class="fill" style="background-image:url(entry.jpg)"></div><div class="img"></div><div class="sheen"></div><div class="glow"></div></div>
+
+<script>
+{
+const D='https://drive.google.com/drive/folders/';
+const W=1672,H=941;
+const stops=[
+ {r:[0,0,1672,941]},
+ {r:[1424,281,143,340],u:D+'1N1BxFQ328phoSOBBGn6xF_lltV49nfNw'},
+ {r:[1307,299,114,310],u:D+'1hsDpfsms6griR8_JD0blKTsnkIRFHk5_'},
+ {r:[1194,313,110,284],u:D+'1gWD1Y_RrX7MMrjKd9uou5pGloytgrYk4'},
+ {r:[1089,322,103,269],u:D+'1pfkViVOjQMZzZJ82C9utnhtGmf3ntgN7'},
+ {r:[989,332,98,253],u:D+'1NTpzFyh2KT1R-dRGeAUzgoYtnj7e4piK'},
+ {r:[714,272,254,230]},
+ {r:[597,332,96,265],u:D+'1uzXnCv6Km6blP0e0_o87cnIynZOcV3xy'},
+ {r:[499,322,96,275],u:D+'1FZFmMf9u6B9zK2gXrcg8_GeoLXauHMr6'},
+ {r:[392,313,105,284],u:D+'1Wld4sBpCA02iipiCWpCkASGX_EprBi7K'},
+ {r:[263,299,126,304],u:D+'1XrN1UB2Dmg_h8X2JpX5kbDc45Lq1W5u6'},
+ {r:[110,281,150,334],u:D+'1G2aJsb1oWFV9kn4lY4VWCd48XLoXt_qR'},
+ {r:[1147,552,227,272],u:'https://drive.google.com/drive/folders/1_jwjOg2egwkLMtdq25aCKXDcWV9eDe9E'}
+];
+const $=i=>document.getElementById(i), world=$('world'), bar=$('bar').firstElementChild, ctl=$('ctl'), ent=$('ent');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ico='<b><svg viewBox="0 0 24 24"><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M10 9.5a2 2 0 0 1 4 0V10"/><path d="M14 10a2 2 0 0 1 4 0v1"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.83L7 15"/></svg></b>';
+world.insertAdjacentHTML('beforeend',stops.map((s,k)=>k?`<a class="hs" data-k="${k}" ${s.u?`href="${s.u}" target="_blank" rel="noopener" aria-label="فتح الملف"`:''} style="left:${s.r[0]}px;top:${s.r[1]}px;width:${s.r[2]}px;height:${s.r[3]}px">${s.u&&k<12?ico:''}</a>`:'').join('')
+ +'<a class="hs" href="https://drive.google.com/drive/folders/1_jwjOg2egwkLMtdq25aCKXDcWV9eDe9E" target="_blank" rel="noopener" aria-label="رابط الباركود" style="left:1191px;top:655px;width:138px;height:114px;z-index:2"></a>');
+
+function fit(k){
+  const [x,y,w,h]=stops[k].r, vw=innerWidth, vh=innerHeight, p=k?1.22:1;
+  if(!k)return {x:W/2,y:H/2,s:Math.min(vw/W,vh/H)};
+  const s=Math.min(vw/(w*p),vh/(h*p)), hw=vw/2/s, hh=vh/2/s;
+  const cx=W*s>vw?Math.min(Math.max(x+w/2,hw),W-hw):W/2, cy=H*s>vh?Math.min(Math.max(y+h/2,hh),H-hh):H/2;
+  return {x:cx,y:cy,s};
+}
+let cam=fit(0);
+function apply(c){world.style.transform=`translate3d(${innerWidth/2-c.x*c.s}px,${innerHeight/2-c.y*c.s}px,0) scale(${c.s})`}
+const ease=t=>-(Math.cos(Math.PI*t)-1)/2;
+let raf=0;
+function glide(to,T,arc){
+  return new Promise(res=>{
+    const from={...cam},t0=performance.now();
+    cancelAnimationFrame(raf);
+    if(reduce){cam=to;apply(cam);return res()}
+    const step=now=>{
+      const t=Math.min(1,(now-t0)/T),e=ease(t),a=Math.sin(Math.PI*t);
+      const ls=Math.exp(Math.log(from.s)+(Math.log(to.s)-Math.log(from.s))*e)*(1-arc*a);
+      cam={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,s:ls}; apply(cam);
+      t<1?raf=requestAnimationFrame(step):res();
+    };
+    raf=requestAnimationFrame(step);
+  });
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let i=0,playing=true,run=0;
+function mark(k){
+  document.querySelectorAll('.hs[data-k]').forEach(h=>h.classList.toggle('on',+h.dataset.k===k));
+  bar.style.width=(k/(stops.length-1)*100)+'%';
+}
+async function visit(k,id){
+  i=k; mark(k);
+  const to=fit(k), d=Math.hypot(to.x-cam.x,to.y-cam.y);
+  await glide(to,Math.min(5200,2600+d*3),k&&d>200?0.12:0.04);
+  if(id!==run)return;
+  // slow push-in while holding, so the camera never fully stops
+  await glide({...to,s:to.s*1.05},k?3000:2400,0);
+}
+async function tour(){
+  const id=++run;
+  while(playing&&id===run){
+    if(i===stops.length-2){ await nafs(id); if(id!==run)return; }
+    await visit((i+1)%stops.length,id);
+  }
+}
+const icons={pause:'<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>'};
+function setPlay(p){playing=p;ctl.innerHTML=p?icons.pause:icons.play;ctl.setAttribute('aria-label',p?'إيقاف مؤقت':'تشغيل');if(p)tour();else{run++;cancelAnimationFrame(raf)}}
+ctl.onclick=()=>setPlay(!playing);
+let resume=0;
+function manual(k){nf.classList.remove('show');setPlay(false);clearTimeout(resume);const id=++run;visit(k,id);resume=setTimeout(()=>setPlay(true),9000)}
+let sx=null,sy=0;
+$('stage').addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+$('stage').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))manual(dx>0?(i+1)%stops.length:(i-1+stops.length)%stops.length)});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')manual((i+1)%stops.length);if(e.key==='ArrowRight')manual((i-1+stops.length)%stops.length);if(e.key===' ')setPlay(!playing)});
+addEventListener('resize',()=>{cam=fit(i);apply(cam)});
+
+
+// Nafs wall
+const nf=$('nf'), w2=$('w2'), FR=[[1296, 352, 143, 141], [1121, 352, 145, 141], [945, 352, 146, 141], [768, 351, 146, 142], [592, 351, 146, 142], [415, 351, 146, 142], [238, 351, 147, 142], [1296, 531, 143, 141], [1121, 531, 145, 141], [944, 531, 147, 141], [768, 531, 146, 141], [592, 531, 146, 141], [415, 531, 147, 141], [238, 531, 147, 141]];
+w2.insertAdjacentHTML('beforeend',FR.map((b,k)=>{const f=`nafs/n${String(k+1).padStart(2,'0')}.jpg`;return `<a href="${f}" target="_blank" rel="noopener" style="left:${b[0]+2}px;top:${b[1]+2}px;width:${b[2]-4}px;height:${b[3]-4}px"><img src="${f}" alt="" loading="lazy"></a>`}).join(''));
+const fr=[...w2.querySelectorAll('a:not(.nl)')];
+let cam2={x:W/2,y:H/2,s:1},raf2=0,pj=-1;
+function ap2(c){w2.style.transform=`translate3d(${innerWidth/2-c.x*c.s}px,${innerHeight/2-c.y*c.s}px,0) scale(${c.s})`}
+function fit2(k){const vw=innerWidth,vh=innerHeight;
+  if(k<0)return {x:W/2,y:H/2,s:Math.min(vw/W,vh/H)};
+  const [x,y,w,h]=FR[k],s=Math.min(vw/(w*1.35),vh/(h*1.35)),hw=vw/2/s,hh=vh/2/s;
+  return {x:W*s>vw?Math.min(Math.max(x+w/2,hw),W-hw):W/2,y:H*s>vh?Math.min(Math.max(y+h/2,hh),H-hh):H/2,s}}
+function glide2(to,T){return new Promise(res=>{const f={...cam2},t0=performance.now();cancelAnimationFrame(raf2);
+  if(reduce){cam2=to;ap2(cam2);return res()}
+  const st=now=>{const t=Math.min(1,(now-t0)/T),e=ease(t);cam2={x:f.x+(to.x-f.x)*e,y:f.y+(to.y-f.y)*e,s:Math.exp(Math.log(f.s)+(Math.log(to.s)-Math.log(f.s))*e)};ap2(cam2);t<1?raf2=requestAnimationFrame(st):res()};
+  raf2=requestAnimationFrame(st)})}
+function markP(k){pj=k;fr.forEach((a,j)=>a.classList.toggle('on',j===k));if(k>=0)bar.style.width=(100*(k+1)/FR.length)+'%'}
+async function showP(k,id){markP(k);const to=fit2(k);await glide2(to,k<0?3000:2400);if(id!==undefined&&id!==run)return;await glide2({...to,s:to.s*1.03},k<0?1800:2000)}
+async function nafs(id){
+  const o=fit2(-1);cam2={...o,s:o.s*1.25};ap2(cam2);markP(-1);
+  nf.classList.add('show'); await showP(-1,id);
+  for(let j=0;j<FR.length;j++){ if(id!==run)return; await showP(j,id); }
+  if(id!==run)return;
+  markP(-1); await glide2(fit2(-1),2800); await wait(800);
+  nf.classList.remove('show'); await wait(1200);
+}
+nf.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+nf.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){setPlay(false);showP(Math.max(0,Math.min(FR.length-1,pj+(dx>0?1:-1))));clearTimeout(resume);resume=setTimeout(()=>{nf.classList.remove('show');setPlay(true)},12000)}});
+addEventListener('resize',()=>{cam2=fit2(pj);ap2(cam2)});
+
+// opening
+cam={...fit(0),s:fit(0).s*1.35};apply(cam);ctl.innerHTML=icons.pause;
+let opened=false;
+function open(){
+  if(opened)return;opened=true;
+  ent.classList.add('out');
+  glide(fit(0),reduce?0:3600,0).then(()=>wait(1200)).then(()=>{i=0;tour()});
+  setTimeout(()=>ent.classList.add('gone'),reduce?0:2700);
+}
+ent.addEventListener('click',open);
+setTimeout(open,reduce?300:5200);
+}
+</script>
+</body>
+</html>
